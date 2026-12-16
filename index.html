@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enzo Boyer– Portfolio</title>
+<meta name="description" content="Portfolio : projets, compétences et parcours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1ec; --surface:#e2e8e1; --text:#1b2a29; --muted:#4d5f5c;
+  --accent:#0b6e6e; --mark:#f2c230; --line:#b9c5c1;
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#131b1b; --surface:#142134; --text:#e5ece9; --muted:#9db0ac;
+    --accent:#1b887a; --mark:#eb4a19; --line:#324341; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131b1b; --surface:#142134; --text:#e5ece9; --muted:#9db0ac;
+  --accent:#1b887a; --mark:#eb4a19; --line:#324341; color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4rem);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.65 var(--font-body);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+a{color:var(--accent)}
+a:hover{color:var(--mark)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:15}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;flex-wrap:wrap}
+.brand{font:700 1.1rem var(--font-display);text-decoration:none;color:var(--text);display:inline-flex;align-items:center;gap:.55rem}
+.brand-avatar,.brand-sub,.theme-ico,.mob-badge,.mob-kpis,.mob-seg,.mob-dock,.mob-copy,.mob-toast,.mob-meta{display:none}
+nav{display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--text);text-decoration:underline}
+#theme{background:none;border:1px solid var(--line);color:var(--text);border-radius:.5rem;padding:.3rem .65rem;font:inherit;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.35rem}
+.hero{padding:clamp(3rem,10vw,7rem) 0 clamp(2.5rem,7vw,5rem)}
+.hero h1{font:800 clamp(3.2rem,15vw,9rem)/.95 var(--font-display);letter-spacing:-.04em;margin:0 0 1.5rem}
+.hero .role{font:500 clamp(1.2rem,3.2vw,1.75rem)/1.35 var(--font-display);margin:0 0 1rem;max-width:34rem}
+.hero p{max-width:36rem;color:var(--muted);margin:0 0 2rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:.5rem;text-decoration:none;font-weight:600;border:2px solid var(--accent)}
+.btn.main{background:var(--accent);color:var(--bg)}
+.btn.alt{color:var(--accent)}
+.btn:hover{background:var(--mark);border-color:var(--mark);color:#1b2a29}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(1.8rem,5vw,2.6rem)/1.1 var(--font-display);letter-spacing:-.02em;margin:0 0 1.75rem}
+.about{display:grid;gap:1.5rem;max-width:44rem}
+.about p{margin:0}
+.projects{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.project{background:var(--surface);border-radius:.75rem;padding:1.4rem;display:flex;flex-direction:column;gap:.6rem}
+.project h3{font:700 1.3rem/1.2 var(--font-display);margin:0}
+.project p{margin:0;color:var(--muted);flex:1}
+.tags{display:flex;gap:.4rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+.tags li{font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:.1rem .65rem}
+.skills{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+.skills h3{font:700 1.1rem var(--font-display);margin:0 0 .6rem}
+.skills ul{margin:0;padding-left:1.1rem;color:var(--muted)}
+.timeline{list-style:none;margin:0;padding:0 0 0 1.5rem;border-left:3px solid var(--accent);display:grid;gap:1.75rem;max-width:44rem}
+.timeline li{position:relative}
+.timeline li::before{content:"";position:absolute;left:calc(-1.5rem - 8px);top:.5rem;width:13px;height:13px;border-radius:50%;background:var(--mark);border:2px solid var(--bg)}
+.timeline time{color:var(--muted);font-size:.9rem}
+.timeline h3{font:700 1.15rem var(--font-display);margin:.1rem 0 .2rem}
+.timeline p{margin:0;color:var(--muted)}
+.contact p{max-width:36rem;margin:0 0 1.5rem}
+footer{border-top:1px solid var(--line);padding:1.5rem 0;color:var(--muted);font-size:.9rem}
+
+/* ===== INTERFACE MOBILE NATIVE (<= 720px) ===== */
+@keyframes mobIn{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:none}
+}
+@media (max-width:720px){
+  :root:not([data-theme="light"]){
+    --bg:#131b1b; --surface:#1a2424; --text:#e5ece9; --muted:#9db0ac;
+    --accent:#1b887a; --mark:#eb4a19; --line:#2d3d3b; color-scheme:dark;
+  }
+  html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 3.5rem)}
+  body{font-size:.98rem;-webkit-tap-highlight-color:transparent;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 4.5rem)}
+  .wrap{padding:0 1rem}
+
+  /* Barre haute compacte (1 ligne, mêmes couleurs que desktop) */
+  header{background:var(--bg);border-bottom:1px solid var(--line)}
+  header .wrap{min-height:3.25rem;flex-wrap:nowrap;gap:.75rem}
+  nav a{display:none}
+  .brand-avatar{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:1.9rem;height:1.9rem;border-radius:.4rem;
+    background:var(--accent);color:var(--bg);font:800 .8rem/1 var(--font-display);
+    letter-spacing:-.02em;flex-shrink:0;
+  }
+  .brand-text{display:flex;flex-direction:column;line-height:1.1}
+  .brand-sub{display:block;font:.72rem/1.2 var(--font-body);color:var(--muted);font-weight:500}
+  .theme-lbl{display:none}
+  #theme{
+    width:2.2rem;height:2.2rem;padding:0;border-radius:.5rem;
+    background:none;border:1px solid var(--line);
+    transition:transform .15s;
+  }
+  #theme:active{transform:scale(.95)}
+  .theme-ico{width:1.1rem;height:1.1rem;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .ico-moon{display:none}
+  .ico-sun{display:block}
+  :root[data-theme="light"] .ico-moon{display:block}
+  :root[data-theme="light"] .ico-sun{display:none}
+
+  /* Système d'écrans (onglets mobiles) */
+  html.mob-ready [data-view]{display:none}
+  html.mob-ready [data-view].is-active{display:block;animation:mobIn .24s cubic-bezier(.22,1,.36,1)}
+
+  section{padding:1.2rem 0 1.5rem;border-top:0}
+  h2{font-size:1.6rem;margin:0 0 1rem;display:flex;align-items:baseline;justify-content:space-between;gap:.75rem}
+  .mob-meta{display:inline-block;font:600 .78rem/1 var(--font-body);color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:.3rem .55rem;border-radius:.4rem}
+
+  /* Écran 1 : Accueil (Carte profil + tuiles rapides + À propos) */
+  .hero-wrap{padding-top:1rem}
+  .hero{
+    padding:1.25rem;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:.75rem;
+  }
+  .mob-badge{
+    display:inline-flex;align-items:center;gap:.45rem;
+    font-size:.78rem;font-weight:600;color:var(--muted);
+    background:var(--bg);border:1px solid var(--line);
+    padding:.22rem .55rem;border-radius:.35rem;margin-bottom:.85rem;
+  }
+  .mob-badge::before{content:"";width:.42rem;height:.42rem;border-radius:50%;background:var(--accent)}
+  .hero h1{font-size:2.6rem;margin:0 0 .6rem;line-height:1}
+  .hero .role{font-size:1.06rem;margin:0 0 .6rem}
+  .hero p{font-size:.94rem;margin:0 0 1.2rem}
+  .hero .btns{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  .hero .btn{padding:.7rem .65rem;border-radius:.5rem;text-align:center;font-size:.9rem;transition:transform .15s}
+  .hero .btn:active{transform:scale(.97)}
+
+  /* Bandeau de raccourcis */
+  .mob-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.75rem}
+  .mob-kpi{
+    background:var(--surface);border:1px solid var(--line);border-radius:.6rem;padding:.75rem .65rem;
+    text-decoration:none;color:var(--text);
+    display:flex;flex-direction:column;gap:.15rem;transition:transform .15s;
+  }
+  .mob-kpi:active{transform:scale(.97)}
+  .mob-kpi strong{font:800 1.05rem/1.1 var(--font-display);color:var(--accent)}
+  .mob-kpi span{font-size:.74rem;color:var(--muted);line-height:1.2}
+
+  /* Bloc À propos en carte */
+  #a-propos{padding-top:1.1rem}
+  #a-propos h2{font-size:1.25rem;margin-bottom:.75rem}
+  .about{
+    background:var(--surface);border:1px solid var(--line);border-radius:.75rem;
+    padding:1.1rem;gap:.85rem;font-size:.94rem;color:var(--muted);
+  }
+
+  /* Écran 2 : Projets */
+  .projects{display:grid;grid-template-columns:1fr;gap:.85rem}
+  .project{border:1px solid var(--line);border-radius:.75rem;padding:1.2rem;gap:.7rem}
+  .project h3{font-size:1.25rem}
+  .project p{font-size:.93rem}
+  .project a{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:.2rem;padding:.65rem .9rem;border-radius:.5rem;
+    background:var(--bg);border:1px solid var(--line);
+    color:var(--accent);font-weight:600;font-size:.92rem;text-decoration:none;
+    transition:transform .15s;
+  }
+  .project a::after{content:"→";font-size:1rem}
+  .project a:active{transform:scale(.98);background:var(--accent);border-color:var(--accent);color:var(--bg)}
+
+  /* Écran 3 : Compétences (Contrôle segmenté + cartes) */
+  .mob-seg{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem;
+    background:var(--surface);border:1px solid var(--line);padding:.25rem;border-radius:.6rem;
+    margin-bottom:1rem;
+  }
+  .mob-seg button{
+    background:none;border:0;color:var(--muted);font:600 .86rem/1 var(--font-body);
+    padding:.65rem .4rem;border-radius:.45rem;cursor:pointer;
+    transition:background .2s,color .2s,transform .15s;
+  }
+  .mob-seg button[aria-selected="true"]{background:var(--accent);color:var(--bg)}
+  .mob-seg button:active{transform:scale(.97)}
+  .skills{display:block}
+  html.mob-ready .skills>div{display:none}
+  html.mob-ready .skills>div.seg-active{display:block;animation:mobIn .2s ease}
+  .skills h3{display:none}
+  .skills ul{list-style:none;padding:0;display:grid;gap:.6rem}
+  .skills li{
+    background:var(--surface);border:1px solid var(--line);border-radius:.6rem;
+    padding:.9rem 1rem;color:var(--text);font-weight:500;
+    display:flex;align-items:center;gap:.75rem;
+  }
+  .skills li::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--accent);flex-shrink:0}
+
+  /* Écran 4 : Parcours (Timeline en cartes) */
+  .timeline{padding-left:1.35rem;gap:.9rem;border-left-width:3px}
+  .timeline li{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:1rem}
+  .timeline li::before{left:calc(-1.35rem - 8px);top:1.15rem;width:13px;height:13px}
+  .timeline time{
+    display:inline-block;font-size:.78rem;font-weight:600;color:var(--muted);
+    background:var(--bg);border:1px solid var(--line);
+    padding:.15rem .5rem;border-radius:.35rem;margin-bottom:.45rem;
+  }
+  .timeline h3{font-size:1.08rem;margin:0 0 .25rem}
+  .timeline p{font-size:.9rem}
+
+  /* Écran 5 : Contact */
+  .contact p{font-size:.95rem;margin-bottom:1.1rem;color:var(--muted)}
+  .contact .btns{display:grid;grid-template-columns:1fr;gap:.6rem}
+  .contact .btn{
+    display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+    padding:.85rem 1rem;border-radius:.5rem;font-size:.94rem;text-align:left;
+    transition:transform .15s;
+  }
+  .contact .btn::after{content:"›";font-size:1.25rem;line-height:1}
+  .contact .btn:active{transform:scale(.98)}
+  .mob-copy{
+    display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;
+    margin-top:.6rem;padding:.8rem 1rem;border-radius:.5rem;
+    background:var(--surface);border:1px solid var(--line);color:var(--text);
+    font:600 .9rem/1 var(--font-body);cursor:pointer;transition:transform .15s;
+  }
+  .mob-copy:active{transform:scale(.98);border-color:var(--accent);color:var(--accent)}
+
+  /* Toast de confirmation */
+  .mob-toast{
+    display:block;position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 4.5rem);
+    transform:translate(-50%,10px);opacity:0;pointer-events:none;z-index:40;
+    background:var(--text);color:var(--bg);font:600 .85rem/1 var(--font-body);
+    padding:.6rem 1rem;border-radius:.5rem;
+    transition:opacity .2s,transform .2s;
+  }
+  .mob-toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* Pied de page discret */
+  footer{border-top:0;padding:1rem 0 .5rem;text-align:center;font-size:.8rem;opacity:.75}
+
+  /* Barre de navigation fixe en bas (même style plat que le header) */
+  .mob-dock{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:.2rem;
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    padding:.35rem .5rem calc(env(safe-area-inset-bottom,0px) + .35rem);
+    background:var(--bg);border-top:1px solid var(--line);
+  }
+  .mob-tab{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.22rem;
+    min-height:3rem;padding:.35rem .15rem;border:0;border-radius:.5rem;
+    background:none;color:var(--muted);font:600 .68rem/1 var(--font-body);
+    cursor:pointer;transition:background .2s,color .2s,transform .15s;
+  }
+  .mob-tab svg{width:1.18rem;height:1.18rem;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .mob-tab[aria-current="page"]{background:var(--accent);color:var(--bg)}
+  .mob-tab:active{transform:scale(.95)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.mob-ready [data-view].is-active,html.mob-ready .skills>div.seg-active{animation:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#accueil">
+      <span class="brand-avatar" aria-hidden="true">EB</span>
+      <span class="brand-text">Enzo<span class="brand-sub">Systèmes · Réseaux · Cyber</span></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#a-propos">À propos</a>
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#contact">Contact</a>
+      <button id="theme" type="button" aria-label="Changer de thème">
+        <span class="theme-lbl">Thème</span>
+        <svg class="theme-ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="theme-ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="accueil">
+  <div class="wrap hero-wrap" data-view="accueil">
+    <div class="hero">
+      <span class="mob-badge">Alternant · SDIS90</span>
+      <h1>Enzo</h1>
+      <p class="role">Alternant au <b><a href="https://www.sdis90.fr">SDIS90</a></b> systèmes, réseaux et cybersécurité.</p>
+      <p>Je conçois, supervise et sécurise des infrastructures. Voici quelques projets et ce que j’ai appris en les menant.</p>
+      <div class="btns">
+        <a class="btn main" href="#projets">Voir mes projets</a>
+        <a class="btn alt" href="#contact">Me contacter</a>
+      </div>
+    </div>
+    <div class="mob-kpis" aria-label="Raccourcis">
+      <a class="mob-kpi" href="RhineTechCTF.html"><strong>+75 %</strong><span>RhineTech CTF</span></a>
+      <a class="mob-kpi" href="#competences"><strong>3 pôles</strong><span>Sys · Rés · Cyber</span></a>
+      <a class="mob-kpi" href="#parcours"><strong>SDIS90</strong><span>Alternance</span></a>
+    </div>
+  </div>
+
+  <section id="a-propos" data-view="accueil">
+    <div class="wrap">
+      <h2>À propos</h2>
+      <div class="about">
+        <p>Remplacez ce texte par deux ou trois phrases : qui vous êtes, ce que vous faites aujourd’hui et le type de mission que vous cherchez.</p>
+        <p>Ajoutez ce qui vous distingue : une méthode de travail, un sujet qui vous passionne ou une certification en cours.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projets" data-view="projets">
+    <div class="wrap">
+      <h2>Projets <span class="mob-meta">3 projets</span></h2>
+      <div class="projects">
+        <article class="project">
+          <h3>RhineTechCTF</h3>
+          <p>J'ai participé au RhineTech CTF (Capture The Flag).<br></p>
+          <ul class="tags"><li>Cyber</li><li>CTF</li><li>Travail en équipe</li></ul>
+          <a href="RhineTechCTF.html">Voir le détail</a>
+        </article>
+        <article class="project">
+          <h3>Place holder</h3>
+          <p>Place holder</p>
+          <ul class="tags"><li>Place holder</li><li>Place holder</li></ul>
+          <a href="#">Voir le détail</a>
+        </article>
+        <article class="project">
+          <h3>Place holder</h3>
+          <p>Place holder</p>
+          <ul class="tags"><li>Place holder</li><li>Place holder</li></ul>
+          <a href="#">Voir le détail</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="competences" data-view="competences">
+    <div class="wrap">
+      <h2>Compétences <span class="mob-meta">3 domaines</span></h2>
+      <div class="mob-seg" role="tablist" aria-label="Catégories de compétences">
+        <button type="button" role="tab" aria-selected="true" data-seg="0">Systèmes</button>
+        <button type="button" role="tab" aria-selected="false" data-seg="1">Réseaux</button>
+        <button type="button" role="tab" aria-selected="false" data-seg="2">Sécurité</button>
+      </div>
+      <div class="skills">
+        <div class="seg-active">
+          <h3>Systèmes</h3>
+          <ul><li>Linux (Debian)</li><li>Docker</li><li>Scripts Bash</li></ul>
+        </div>
+        <div>
+          <h3>Réseaux</h3>
+          <ul><li>Routage et VLAN</li><li>Pare-feu</li><li>Supervision</li></ul>
+        </div>
+        <div>
+          <h3>Sécurité</h3>
+          <ul><li>Tests d’intrusion</li><li>Durcissement</li><li>Analyse de vulnérabilités</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="parcours" data-view="parcours">
+    <div class="wrap">
+      <h2>Parcours <span class="mob-meta">2021 – 2026</span></h2>
+      <ol class="timeline">
+        <li>
+          <time>2025 – aujourd’hui</time>
+          <h3>Alternance, service informatique</h3>
+          <p>Missions principales en une ou deux phrases.</p>
+        </li>
+        <li>
+          <time>2025 – 2026</time>
+          <h3>Formation</h3>
+          <p>Diplôme, établissement et spécialité.</p>
+        </li>
+        <li>
+          <time>2021 – 2024</time>
+          <h3>Lycée</h3>
+          <p>Lycée Belin, Baccalauréat général avec spécialités NSI et Mathématique.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" data-view="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>Une question, une opportunité ? Écrivez-moi, je réponds rapidement.</p>
+      <div class="btns">
+        <a class="btn main" href="mailto:enzo.boyer@edu.univ-fcomte.fr">enzo.boyer@edu.univ-fcomte.fr</a>
+        <a class="btn alt" href="#">LinkedIn</a>
+        <a class="btn alt" href="https://github.com/enzo-boyer">GitHub</a>
+      </div>
+      <button class="mob-copy" id="copy-email" type="button" data-email="enzo.boyer@edu.univ-fcomte.fr">Copier l’adresse e-mail</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year">2026</span> Enzo. Tous droits réservés.</div>
+</footer>
+
+<nav class="mob-dock" aria-label="Navigation mobile">
+  <button class="mob-tab" type="button" data-go="accueil" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+    <span>Accueil</span>
+  </button>
+  <button class="mob-tab" type="button" data-go="projets">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>Projets</span>
+  </button>
+  <button class="mob-tab" type="button" data-go="competences">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 9.3 8 10 4.6-.7 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+    <span>Skills</span>
+  </button>
+  <button class="mob-tab" type="button" data-go="parcours">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    <span>Parcours</span>
+  </button>
+  <button class="mob-tab" type="button" data-go="contact">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+    <span>Contact</span>
+  </button>
+</nav>
+<div class="mob-toast" id="mob-toast" role="status" aria-live="polite">Adresse copiée ✓</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  document.getElementById("year").textContent=new Date().getFullYear();
+  try{var saved=localStorage.getItem("theme");if(saved)root.setAttribute("data-theme",saved);}catch(e){}
+  var mq=matchMedia("(max-width: 720px)");
+  document.getElementById("theme").addEventListener("click",function(){
+    var dark=root.getAttribute("data-theme")==="dark"||(!root.getAttribute("data-theme")&&(mq.matches||matchMedia("(prefers-color-scheme: dark)").matches));
+    var next=dark?"light":"dark";
+    root.setAttribute("data-theme",next);
+    try{localStorage.setItem("theme",next);}catch(e){}
+  });
+
+  /* Navigation par onglets sur mobile */
+  var views=document.querySelectorAll("[data-view]");
+  var tabs=document.querySelectorAll(".mob-tab[data-go]");
+  var hashMap={"accueil":"accueil","a-propos":"accueil","projets":"projets","competences":"competences","parcours":"parcours","contact":"contact"};
+  var currentView="accueil";
+
+  function showView(name,scrollTop){
+    if(!hashMap[name])name="accueil";
+    currentView=hashMap[name];
+    views.forEach(function(v){v.classList.toggle("is-active",v.dataset.view===currentView);});
+    tabs.forEach(function(t){
+      if(t.dataset.go===currentView)t.setAttribute("aria-current","page");
+      else t.removeAttribute("aria-current");
+    });
+    if(scrollTop&&mq.matches)window.scrollTo({top:0,behavior:"instant"});
+  }
+
+  root.classList.add("mob-ready");
+  showView((location.hash||"").slice(1)||"accueil",false);
+
+  tabs.forEach(function(t){
+    t.addEventListener("click",function(){
+      showView(t.dataset.go,true);
+      try{history.replaceState(null,"","#"+t.dataset.go);}catch(e){}
+    });
+  });
+
+  document.addEventListener("click",function(e){
+    if(!mq.matches)return;
+    var a=e.target.closest('a[href^="#"]');
+    if(!a)return;
+    var target=a.getAttribute("href").slice(1);
+    if(hashMap[target]){
+      e.preventDefault();
+      showView(target,true);
+      try{history.replaceState(null,"","#"+target);}catch(err){}
+    }
+  });
+
+  window.addEventListener("hashchange",function(){
+    var h=(location.hash||"").slice(1);
+    if(hashMap[h])showView(h,true);
+  });
+
+  /* Contrôle segmenté des compétences sur mobile */
+  var segBtns=document.querySelectorAll(".mob-seg [data-seg]");
+  var skillCols=document.querySelectorAll(".skills > div");
+  segBtns.forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var i=+btn.dataset.seg;
+      segBtns.forEach(function(b){b.setAttribute("aria-selected",b===btn?"true":"false");});
+      skillCols.forEach(function(c,idx){c.classList.toggle("seg-active",idx===i);});
+    });
+  });
+
+  /* Bouton copier l'adresse e-mail + toast */
+  var copyBtn=document.getElementById("copy-email");
+  var toast=document.getElementById("mob-toast");
+  var toastTimer=null;
+  if(copyBtn&&toast){
+    copyBtn.addEventListener("click",function(){
+      var mail=copyBtn.dataset.email;
+      function done(){
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer=setTimeout(function(){toast.classList.remove("show");},2000);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(mail).then(done,done);
+      }else{done();}
+    });
+  }
+})();
+</script>
+</body>
+</html>

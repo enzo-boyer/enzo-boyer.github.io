@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RhineTech CTF – Enzo Boyer</title>
+<meta name="description" content="Ma participation au RhineTech CTF en 2025 et 2026 : contexte et progression.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1ec; --surface:#e2e8e1; --text:#1b2a29; --muted:#4d5f5c;
+  --accent:#0b6e6e; --mark:#f2c230; --line:#b9c5c1;
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#131b1b; --surface:#142134; --text:#e5ece9; --muted:#9db0ac;
+    --accent:#1b887a; --mark:#eb4a19; --line:#324341; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131b1b; --surface:#142134; --text:#e5ece9; --muted:#9db0ac;
+  --accent:#1b887a; --mark:#eb4a19; --line:#324341; color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4rem);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.65 var(--font-body);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+a{color:var(--accent)}
+a:hover{color:var(--mark)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:15}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;flex-wrap:wrap}
+.brand{font:700 1.1rem var(--font-display);text-decoration:none;color:var(--text)}
+.mob-back,.mob-title,.theme-ico,.mob-kpis,.mob-dots,.mob-dock,.mob-chev{display:none}
+nav{display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--text);text-decoration:underline}
+#theme{background:none;border:1px solid var(--line);color:var(--text);border-radius:.5rem;padding:.3rem .65rem;font:inherit;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.hero{padding:clamp(3rem,9vw,6rem) 0 clamp(2.5rem,6vw,4rem)}
+.hero h1{font:800 clamp(2.6rem,11vw,6.5rem)/1 var(--font-display);letter-spacing:-.04em;margin:0 0 1.25rem}
+.hero p{max-width:38rem;color:var(--muted);margin:0 0 1.5rem}
+.tags{display:flex;gap:.4rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+.tags li{font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:.1rem .65rem}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(1.8rem,5vw,2.6rem)/1.1 var(--font-display);letter-spacing:-.02em;margin:0 0 1.75rem}
+h3{font:700 1.2rem var(--font-display);margin:0 0 .4rem}
+.prose{display:grid;gap:1.1rem}
+.prose p{margin:0;text-align:justify;hyphens:auto}
+.facts{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin-top:2rem}
+.fact{background:var(--surface);border-radius:.75rem;padding:1.25rem}
+.fact p{margin:0;color:var(--muted)}
+.score{display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.chart{background:var(--surface);border-radius:.75rem;padding:1.4rem}
+.chart h3{margin-bottom:1rem}
+.row{display:grid;grid-template-columns:3.5rem 1fr;gap:.9rem;align-items:center;margin-bottom:.9rem}
+.row:last-child{margin-bottom:0}
+.row .year{font-weight:700}
+.track{background:var(--bg);border-radius:.4rem;height:2.4rem;position:relative;overflow:hidden}
+.bar{height:100%;width:var(--w);background:var(--accent);display:flex;align-items:center;overflow:hidden;color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.bar span{padding:0 .75rem;white-space:nowrap}
+.bar.hi{background:var(--mark)}
+.todo{color:var(--muted);font-style:italic;padding:0 .75rem;display:flex;align-items:center;height:100%;transition:opacity .6s ease .5s,transform .6s ease .5s}
+.gain{font:800 clamp(2.4rem,7vw,3.6rem)/1 var(--font-display);letter-spacing:-.03em;margin:0 0 .5rem;color:var(--accent);font-variant-numeric:tabular-nums;transition:opacity .5s ease .3s,transform .5s cubic-bezier(.22,1,.36,1) .3s}
+.anim-wait .bar{width:0}
+.anim-wait .todo{opacity:0;transform:translateX(-6px)}
+.anim-wait .gain{opacity:0;transform:translateY(8px)}
+.note{color:var(--muted);font-size:.95rem;margin:1.25rem 0 0}
+.lessons{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.lessons ul{margin:0;padding-left:1.1rem;color:var(--muted)}
+.lesson-head{all:unset;display:block;font:700 1.2rem var(--font-display);margin:0 0 .4rem;color:var(--text)}
+footer{border-top:1px solid var(--line);padding:1.5rem 0;color:var(--muted);font-size:.9rem}
+
+/* ===== INTERFACE MOBILE NATIVE (<= 720px) ===== */
+@keyframes mobIn{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:none}
+}
+@media (max-width:720px){
+  :root:not([data-theme="light"]){
+    --bg:#131b1b; --surface:#1a2424; --text:#e5ece9; --muted:#9db0ac;
+    --accent:#1b887a; --mark:#eb4a19; --line:#2d3d3b; color-scheme:dark;
+  }
+  html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 3.5rem)}
+  body{font-size:.98rem;-webkit-tap-highlight-color:transparent;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 4.5rem)}
+  .wrap{padding:0 1rem}
+
+  /* Barre haute compacte (mêmes couleurs que desktop) */
+  header{background:var(--bg);border-bottom:1px solid var(--line)}
+  header .wrap{min-height:3.25rem;flex-wrap:nowrap;gap:.5rem}
+  .brand,nav a{display:none}
+  .mob-back{
+    display:inline-flex;align-items:center;gap:.35rem;
+    padding:.35rem .65rem;border-radius:.5rem;
+    background:none;border:1px solid var(--line);
+    color:var(--text);text-decoration:none;font:600 .84rem/1 var(--font-body);
+    transition:transform .15s;
+  }
+  .mob-back:active{transform:scale(.95)}
+  .mob-title{
+    display:block;font:700 .98rem/1 var(--font-display);color:var(--text);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .theme-lbl{display:none}
+  #theme{
+    width:2.2rem;height:2.2rem;padding:0;border-radius:.5rem;
+    background:none;border:1px solid var(--line);
+    transition:transform .15s;
+  }
+  #theme:active{transform:scale(.95)}
+  .theme-ico{width:1.1rem;height:1.1rem;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .ico-moon{display:none}
+  .ico-sun{display:block}
+  :root[data-theme="light"] .ico-moon{display:block}
+  :root[data-theme="light"] .ico-sun{display:none}
+
+  /* Système d'écrans (onglets mobiles) */
+  html.mob-ready [data-view]{display:none}
+  html.mob-ready [data-view].is-active{display:block;animation:mobIn .24s cubic-bezier(.22,1,.36,1)}
+
+  section{padding:1.15rem 0 1.5rem;border-top:0}
+  h2{font-size:1.55rem;margin:0 0 1rem}
+
+  /* Écran 1 : Hero carte + KPI + Contexte + Carrousel de faits */
+  .hero-wrap{padding-top:1rem}
+  .hero{padding:1.25rem;border-radius:.75rem;background:var(--surface);border:1px solid var(--line)}
+  .hero h1{font-size:2.25rem;margin:0 0 .6rem}
+  .hero p{font-size:.93rem;margin:0 0 1rem}
+  .tags li{font-size:.78rem;background:var(--bg)}
+
+  .mob-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.75rem}
+  .mob-kpi{
+    background:var(--surface);border:1px solid var(--line);border-radius:.6rem;
+    padding:.75rem .6rem;text-align:left;color:var(--text);
+    display:flex;flex-direction:column;gap:.15rem;cursor:pointer;font:inherit;
+    transition:transform .15s;
+  }
+  .mob-kpi:active{transform:scale(.97)}
+  .mob-kpi strong{font:800 1.15rem/1.1 var(--font-display);color:var(--accent)}
+  .mob-kpi.hi strong{color:var(--mark)}
+  .mob-kpi span{font-size:.72rem;color:var(--muted);line-height:1.2}
+
+  #contexte{padding-top:1.1rem}
+  #contexte h2{font-size:1.25rem;margin-bottom:.75rem}
+  .prose{
+    background:var(--surface);border:1px solid var(--line);border-radius:.75rem;
+    padding:1.1rem;gap:.85rem;font-size:.93rem;
+  }
+  .prose p{text-align:left;hyphens:none}
+
+  /* Carrousel horizontal avec scroll-snap pour Format / Mon équipe / Classement */
+  .facts{
+    display:flex;gap:.75rem;margin:1rem -1rem 0;padding:0 1rem .35rem;
+    overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:1rem;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .facts::-webkit-scrollbar{display:none}
+  .fact{flex:0 0 82%;scroll-snap-align:start;border:1px solid var(--line);border-radius:.75rem;padding:1.1rem}
+  .fact h3{font-size:1.05rem;color:var(--accent)}
+  .fact p{font-size:.9rem}
+  .mob-dots{display:flex;justify-content:center;gap:.4rem;margin-top:.7rem}
+  .mob-dots span{width:.45rem;height:.45rem;border-radius:.2rem;background:var(--line);transition:width .25s,background .25s}
+  .mob-dots span.is-on{width:1.35rem;background:var(--accent)}
+
+  /* Écran 2 : Progression (Cartes de scores + Carte gain) */
+  .score{display:grid;grid-template-columns:1fr;gap:.85rem}
+  .chart{border:1px solid var(--line);border-radius:.75rem;padding:1.15rem}
+  .chart h3{font-size:1.08rem;margin-bottom:.85rem}
+  .row{grid-template-columns:3rem 1fr;gap:.65rem;margin-bottom:.75rem}
+  .track{height:2.25rem;border-radius:.4rem;border:1px solid var(--line)}
+  .gain-card{
+    margin-top:.9rem;padding:1.15rem;border-radius:.75rem;
+    background:var(--surface);border:1px solid var(--line);
+  }
+  .gain-card .gain{margin-top:0 !important;font-size:2.65rem}
+  .gain-card p:last-child{margin:0;font-size:.93rem;color:var(--muted)}
+
+  /* Écran 3 : Bilan (Accordéons mobiles interactifs) */
+  .lessons{display:grid;grid-template-columns:1fr;gap:.7rem}
+  .lessons>div{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;overflow:hidden}
+  .lesson-head{
+    display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+    width:100%;padding:1rem 1.1rem;margin:0;cursor:pointer;
+    font:700 1.05rem/1.2 var(--font-display);
+  }
+  .mob-chev{
+    display:inline-flex;width:1.6rem;height:1.6rem;align-items:center;justify-content:center;
+    border-radius:.4rem;background:var(--bg);
+    transition:transform .25s ease;flex-shrink:0;
+  }
+  .mob-chev svg{width:1rem;height:1rem;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .lessons>div.acc-open .mob-chev{transform:rotate(180deg);color:var(--accent)}
+  html.mob-ready .lessons>div ul{display:none}
+  html.mob-ready .lessons>div.acc-open ul{
+    display:grid;gap:.5rem;list-style:none;
+    padding:0 1.1rem 1.1rem;margin:0;animation:mobIn .2s ease;
+  }
+  .lessons li{
+    background:var(--bg);padding:.68rem .85rem;border-radius:.45rem;
+    font-size:.91rem;color:var(--text);
+  }
+
+  /* Pied de page discret */
+  footer{border-top:0;padding:1rem 0 .5rem;text-align:center;font-size:.8rem;opacity:.75}
+  footer a{display:none}
+
+  /* Barre de navigation fixe en bas (même style plat que le header) */
+  .mob-dock{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:.2rem;
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    padding:.35rem .5rem calc(env(safe-area-inset-bottom,0px) + .35rem);
+    background:var(--bg);border-top:1px solid var(--line);
+  }
+  .mob-tab{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.22rem;
+    min-height:3rem;padding:.35rem .15rem;border:0;border-radius:.5rem;
+    background:none;color:var(--muted);text-decoration:none;
+    font:600 .68rem/1 var(--font-body);cursor:pointer;
+    transition:background .2s,color .2s,transform .15s;
+  }
+  .mob-tab svg{width:1.18rem;height:1.18rem;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .mob-tab[aria-current="page"]{background:var(--accent);color:var(--bg)}
+  .mob-tab:active{transform:scale(.95)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .todo,.gain,.mob-chev{transition:none}
+  html.mob-ready [data-view].is-active,html.mob-ready .lessons>div.acc-open ul{animation:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html">Enzo</a>
+    <a class="mob-back" href="index.html#projets">← Portfolio</a>
+    <span class="mob-title">RhineTech CTF</span>
+    <nav aria-label="Navigation principale">
+      <a href="index.html">← Portfolio</a>
+      <a href="#contexte">Contexte</a>
+      <a href="#progression">Progression</a>
+      <a href="#bilan">Bilan</a>
+      <button id="theme" type="button" aria-label="Changer de thème">
+        <span class="theme-lbl">Thème</span>
+        <svg class="theme-ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="theme-ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero-wrap" data-view="contexte">
+    <div class="hero">
+      <h1>RhineTech CTF</h1>
+      <p>J’ai participé au RhineTech CTF en 2025 puis en 2026. En un an, mon équipe est passée de 1 700 à 2 970 points.</p>
+      <ul class="tags"><li>Cybersécurité</li><li>CTF</li><li>Travail en équipe</li></ul>
+    </div>
+    <div class="mob-kpis" aria-label="Chiffres clés">
+      <button class="mob-kpi hi" type="button" data-go="progression"><strong>+75 %</strong><span>Progression</span></button>
+      <button class="mob-kpi" type="button" data-go="progression"><strong>2 970</strong><span>Pts en 2026</span></button>
+      <button class="mob-kpi" type="button" data-go="progression"><strong>400</strong><span>Perso 2025</span></button>
+    </div>
+  </div>
+
+  <section id="contexte" data-view="contexte">
+    <div class="wrap">
+      <h2>Contexte</h2>
+      <div class="prose">
+        <p>Un CTF (Capture The Flag) est une compétition de cybersécurité en temps limité : il faut analyser des systèmes volontairement vulnérables pour trouver des codes secrets, les « flags », qui rapportent des points.</p>
+        <p>Les défis mêlent web, cryptographie, rétro-ingénierie, forensique et exploitation de binaires. Pour être efficace, chacun se concentre sur ses spécialités et se répartit le travail.</p>
+        <p>Le RhineTech CTF a lieu chaque novembre au Parc des Expositions de Mulhouse, pendant le salon Euro Industries. Porté par Mulhouse Alsace Agglomération, Grand Est Cybersécurité et l’Université de Reims (HackSecu’R), ce rendez-vous transfrontalier (France, Allemagne, Suisse) rassemble une quarantaine d’équipes de trois étudiants, soit près de 150 participants.</p>
+      </div>
+      <div class="facts" id="facts-carousel">
+        <div class="fact"><h3>Format</h3><p>À compléter : type d’épreuves (Jeopardy, attaque-défense) et durée.</p></div>
+        <div class="fact"><h3>Mon équipe</h3><p>À compléter : nom de l’équipe, nombre de membres, votre rôle.</p></div>
+        <div class="fact"><h3>Classement</h3><p>À compléter : votre place finale en 2025 et en 2026.</p></div>
+      </div>
+      <div class="mob-dots" id="facts-dots" aria-hidden="true"><span class="is-on"></span><span></span><span></span></div>
+    </div>
+  </section>
+
+  <section id="progression" data-view="progression">
+    <div class="wrap">
+      <h2>Progression de 2025 à 2026</h2>
+      <div class="score">
+        <div class="chart">
+          <h3>Score de l’équipe</h3>
+          <div class="row">
+            <span class="year">2025</span>
+            <div class="track"><div class="bar" style="--w:57.2%" data-target="1700" data-delay="0"><span>1 700 pts</span></div></div>
+          </div>
+          <div class="row">
+            <span class="year">2026</span>
+            <div class="track"><div class="bar hi" style="--w:100%" data-target="2970" data-delay="180"><span>2 970 pts</span></div></div>
+          </div>
+        </div>
+        <div class="chart">
+          <h3>Mes points</h3>
+          <div class="row">
+            <span class="year">2025</span>
+            <div class="track"><div class="bar" style="--w:max(13.5%,6.5rem)" data-target="400" data-delay="280"><span>400 pts</span></div></div>
+          </div>
+          <div class="row">
+            <span class="year">2026</span>
+            <div class="track"><span class="todo">Indisponible*</span></div>
+          </div>
+          <p class="note" style="font-size: small;">* non communiquer par les organisateurs de RhineTech</p>
+        </div>
+      </div>
+      <div class="gain-card">
+        <p class="gain" style="margin-top:2.5rem" data-target="75" data-delay="350">+75 %</p>
+        <p>L’équipe a gagné 1 270 points d’une édition à l’autre, soit une hausse de 75 %. En 2025, j’avais marqué 400 points sur les 1 700 de l’équipe, soit environ un quart du total.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="bilan" data-view="bilan">
+    <div class="wrap">
+      <h2>Bilan</h2>
+      <div class="lessons">
+        <div class="acc-open">
+          <button class="lesson-head" type="button" aria-expanded="true"><span>Ce qui a changé</span><span class="mob-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
+          <ul><li>Préparation avant l’événement</li><li>Répartition des épreuves dans l’équipe</li><li>Outils maîtrisés</li></ul>
+        </div>
+        <div>
+          <button class="lesson-head" type="button" aria-expanded="false"><span>Épreuves marquantes</span><span class="mob-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
+          <ul><li>Une épreuve résolue, avec la méthode</li><li>Une épreuve ratée, avec ce que j’en retiens</li></ul>
+        </div>
+        <div>
+          <button class="lesson-head" type="button" aria-expanded="false"><span>Pour la prochaine édition</span><span class="mob-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button>
+          <ul><li>Catégorie à travailler</li><li>Objectif de score</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><a href="index.html">← Retour au portfolio</a> · © <span id="year">2026</span> Enzo Boyer</div>
+</footer>
+
+<nav class="mob-dock" aria-label="Navigation mobile">
+  <button class="mob-tab" type="button" data-go="contexte" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v6m0-9h.01"/></svg>
+    <span>Contexte</span>
+  </button>
+  <button class="mob-tab" type="button" data-go="progression">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-8m4 8v-5"/></svg>
+    <span>Scores</span>
+  </button>
+  <button class="mob-tab" type="button" data-go="bilan">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
+    <span>Bilan</span>
+  </button>
+  <a class="mob-tab" href="index.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+    <span>Portfolio</span>
+  </a>
+</nav>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  document.getElementById("year").textContent=new Date().getFullYear();
+  try{var saved=localStorage.getItem("theme");if(saved)root.setAttribute("data-theme",saved);}catch(e){}
+  var mq=matchMedia("(max-width: 720px)");
+  document.getElementById("theme").addEventListener("click",function(){
+    var dark=root.getAttribute("data-theme")==="dark"||(!root.getAttribute("data-theme")&&(mq.matches||matchMedia("(prefers-color-scheme: dark)").matches));
+    var next=dark?"light":"dark";
+    root.setAttribute("data-theme",next);
+    try{localStorage.setItem("theme",next);}catch(e){}
+  });
+
+  /* Animation des scores et pourcentage */
+  var section=document.getElementById("progression");
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var rafId=0;
+  function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ");}
+  function easeOut(t){return 1-Math.pow(1-t,3);}
+  function resetProgression(){
+    if(!section||reduce)return;
+    cancelAnimationFrame(rafId);
+    section.classList.add("anim-wait");
+    section.querySelectorAll(".bar[data-target]").forEach(function(b){
+      b.style.width="0";
+      b.firstElementChild.textContent="0 pts";
+    });
+    var gEl=section.querySelector(".gain[data-target]");
+    if(gEl)gEl.textContent="+0 %";
+  }
+  function animateProgression(){
+    if(!section||reduce)return;
+    cancelAnimationFrame(rafId);
+    var bars=section.querySelectorAll(".bar[data-target]");
+    var gain=section.querySelector(".gain[data-target]");
+    bars.forEach(function(bar){bar.style.width="0";});
+    section.classList.remove("anim-wait");
+    var start=performance.now();
+    var dur=1100;
+    function frame(now){
+      var active=false;
+      bars.forEach(function(bar){
+        var delay=+bar.dataset.delay||0;
+        var target=+bar.dataset.target;
+        var t=Math.min(Math.max((now-start-delay)/dur,0),1);
+        var e=easeOut(t);
+        bar.style.width=t<1?"calc(var(--w) * "+e.toFixed(4)+")":"";
+        bar.firstElementChild.textContent=fmt(target*e)+" pts";
+        if(t<1)active=true;
+      });
+      if(gain){
+        var gDelay=+gain.dataset.delay||0;
+        var gTarget=+gain.dataset.target;
+        var gt=Math.min(Math.max((now-start-gDelay)/1000,0),1);
+        gain.textContent="+"+fmt(gTarget*easeOut(gt))+" %";
+        if(gt<1)active=true;
+      }
+      if(active)rafId=requestAnimationFrame(frame);
+    }
+    rafId=requestAnimationFrame(frame);
+  }
+
+  /* Navigation par onglets sur mobile */
+  var views=document.querySelectorAll("[data-view]");
+  var tabBtns=document.querySelectorAll(".mob-tab[data-go]");
+  var validViews={"contexte":1,"progression":1,"bilan":1};
+
+  function showView(name,scrollTop){
+    if(!validViews[name])name="contexte";
+    views.forEach(function(v){v.classList.toggle("is-active",v.dataset.view===name);});
+    tabBtns.forEach(function(t){
+      if(t.dataset.go===name)t.setAttribute("aria-current","page");
+      else t.removeAttribute("aria-current");
+    });
+    if(scrollTop&&mq.matches)window.scrollTo({top:0,behavior:"instant"});
+    if(mq.matches&&name==="progression"){
+      resetProgression();
+      requestAnimationFrame(function(){animateProgression();});
+    }
+  }
+
+  root.classList.add("mob-ready");
+  var initial=(location.hash||"").slice(1)||"contexte";
+  showView(initial,false);
+
+  document.querySelectorAll("[data-go]").forEach(function(el){
+    el.addEventListener("click",function(){
+      var target=el.dataset.go;
+      showView(target,true);
+      try{history.replaceState(null,"","#"+target);}catch(e){}
+    });
+  });
+
+  window.addEventListener("hashchange",function(){
+    var h=(location.hash||"").slice(1);
+    if(validViews[h])showView(h,true);
+  });
+
+  /* Animation au scroll sur desktop (et lors du redimensionnement vers desktop) */
+  if(section&&!reduce&&"IntersectionObserver" in window&&!mq.matches){
+    resetProgression();
+    var io=new IntersectionObserver(function(entries){
+      if(entries[0].isIntersecting){io.disconnect();animateProgression();}
+    },{threshold:0.25});
+    io.observe(section);
+  }
+
+  /* Carrousel de faits : indicateurs de pagination */
+  var carousel=document.getElementById("facts-carousel");
+  var dots=document.querySelectorAll("#facts-dots span");
+  if(carousel&&dots.length){
+    carousel.addEventListener("scroll",function(){
+      var step=carousel.firstElementChild?carousel.firstElementChild.offsetWidth+12:1;
+      var idx=Math.min(dots.length-1,Math.max(0,Math.round(carousel.scrollLeft/step)));
+      dots.forEach(function(d,i){d.classList.toggle("is-on",i===idx);});
+    },{passive:true});
+  }
+
+  /* Accordéons mobiles sur le Bilan */
+  document.querySelectorAll(".lesson-head").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      if(!mq.matches)return;
+      var card=btn.parentElement;
+      var open=card.classList.toggle("acc-open");
+      btn.setAttribute("aria-expanded",open?"true":"false");
+    });
+  });
+})();
+</script>
+</body>
+</html>
